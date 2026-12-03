@@ -21,9 +21,11 @@ class DatabaseManager:
         # establish connection between python and mysql
         self._connection = mysql.connector.connect(
             host=os.getenv("DB_HOST"),
+            port=int(os.getenv("DB_PORT", "3306")),
             user=os.getenv("DB_USER"),
             password=os.getenv("DB_PASSWORD"),
-            database=self._database_name
+            database=self._database_name,
+            connection_timeout=10
         )
 
         self._connection_status = self._connection.is_connected()
