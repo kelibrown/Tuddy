@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import List, Optional
 from uuid import UUID, uuid4
 from Document import Document
-
+from StudySession import StudySession
 
 class User:
     def __init__(self, name, email, user_id: Optional[UUID] = None, account_creation_date: Optional[datetime] = None,

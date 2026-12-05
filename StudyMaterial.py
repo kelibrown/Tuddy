@@ -1,5 +1,7 @@
 from typing import List, Optional
 from uuid import UUID, uuid4
+from Document import Document
+
 class StudyMaterial:
     def __init__(self, document_id: Optional[UUID], user_id: Optional[UUID], _content: str = None,):
         self.documentID: UUID = document_id if document_id is not None else uuid4()
