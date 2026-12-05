@@ -1,9 +1,11 @@
 from datetime import datetime
 from typing import List, Optional
 from uuid import UUID, uuid4
+from Document import Document
 
 
-def __init__(self, name, email, user_id: Optional[UUID] = None, account_creation_date: Optional[datetime] = None,
+class User:
+    def __init__(self, name, email, user_id: Optional[UUID] = None, account_creation_date: Optional[datetime] = None,
         preferred_language = "Eng", accessibility_mode: bool = False,):
 
         self.userID: UUID = user_id if user_id is not None else uuid4()
@@ -21,15 +23,15 @@ def __init__(self, name, email, user_id: Optional[UUID] = None, account_creation
 
 
 
-def updatePreferences(self, language: str, accessibilityMode: bool) -> None:
-    self.preferredLanguage = language
-    self.accessibilityMode = accessibilityMode
+    def updatePreferences(self, language: str, accessibilityMode: bool) -> None:
+        self.preferredLanguage = language
+        self.accessibilityMode = accessibilityMode
 
-def getUploadedDocuments(self)  -> List[Document]:
-    return self._document
+    def getUploadedDocuments(self)  -> List[Document]:
+        return self._document
 
-def getActivitySessions(self) -> List[StudySession]:
-    return self._sessions
+    def getActivitySessions(self) -> List[StudySession]:
+        return self._sessions
 
-def verifyEmail(self) -> bool:
-    return "@" in self.email and "." in self.email.split("@")[-1]
+    def verifyEmail(self) -> bool:
+        return "@" in self.email and "." in self.email.split("@")[-1]
