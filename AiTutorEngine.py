@@ -71,7 +71,16 @@ class AITutorEngine:
             "answer key with short explanations.\n"
             "Make the quiz appropriate for a college student.\n"
             "If there is insufficient source information, "
-            "say so instead of inventing facts."
+            "say so instead of inventing facts.\n"
+            "Format responses using clean, readable Markdown.\n"
+            "Use short paragraphs and clear headings when appropriate.\n"
+            "Use bullet points for explanations involving multiple concepts\n"
+            "Display mathematical equations using LaTeX\n"
+-           "Use \(...\) for inline mathematical expressions."
+            "Bold important mathematical terminology when introducing it.\n"
+            "Separate examples from explanations so students can easily follow along.\n"
+            "When solving a problem, AFTER a student has attempted or expressed complete confusion, show the reasoning step by step.\n"
+            "nd tutoring explanations with a relevant question or opportunity for the student to try a problem independently.\n"
         )
 
         prompt = self._constructPrompt(

@@ -37,7 +37,7 @@ footer { display: none !important; }
 
 
 def _branding_html():
-    # Both filenames supported: your project screenshot showed a transparent PNG.
+    # Both filenames supported
     root = Path(__file__).parent
     logo = next(
         (root / name for name in ("tuddy-logo-transparent.png", "tuddy-logo.png")
@@ -131,14 +131,22 @@ def create_interface():
             gr.Markdown("Ask a question, work through a problem, or try a quiz.")
             logout_button = gr.Button("Log Out", variant="secondary")
             chatbot = gr.Chatbot(
-                label="Conversation", show_label=False, layout="bubble",
- height=500, elem_id="tuddy-chat",
+
+                label="Conversation", show_label=False, layout="bubble", height=500, elem_id="tuddy-chat",
                 placeholder=(
                     '<div class="tuddy-welcome">'
                     '<strong>What are we studying?</strong>'
                     'Ask a question, work through a problem, or review a concept.'
                     '</div>'
                 ),
+
+                render_markdown=True,
+                latex_delimiters=[
+                    {"left": "$$", "right": "$$", "display": True},
+                    {"left": "$", "right": "$", "display": False},
+                    {"left": r"\[", "right": r"\]", "display": True},
+                    {"left": r"\(", "right": r"\)", "display": False}
+                ]
             )
             textbox = gr.Textbox(
                 placeholder="Ask Tuddy a question or request a quiz...",
