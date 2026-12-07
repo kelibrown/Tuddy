@@ -1,11 +1,13 @@
 from datetime import datetime
 from typing import List, Optional
 from uuid import UUID, uuid4
+
 from Document import Document
 from StudySession import StudySession
 
+
 class User:
-    def __init__(self, name, email, user_id: Optional[UUID] = None, account_creation_date: Optional[datetime] = None,
+    def __init__(self, name: str, email: str, user_id: Optional[UUID] = None, account_creation_date: Optional[datetime] = None,
         preferred_language = "Eng", accessibility_mode: bool = False,):
 
         self.userID: UUID = user_id if user_id is not None else uuid4()
